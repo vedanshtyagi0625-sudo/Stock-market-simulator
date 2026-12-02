@@ -1,0 +1,11 @@
+symbol,company_name,sector,current_price,previous_price,day_high,day_low,week_52_high,week_52_low,volume,market_cap_cr,pe_ratio
+RELIANCE,"Reliance Industries Ltd.","Energy & Conglomerate",2985.4,2942.15,3004.0,2935.0,3217.9,2220.3,6842100,2019850.0,28.4
+TCS,"Tata Consultancy Services Ltd.","Information Technology",4142.75,4088.5,4168.0,4075.2,4592.25,3311.0,2415800,1498720.0,31.2
+HDFCBANK,"HDFC Bank Ltd.","Banking & Finance",1736.8,1714.2,1749.5,1708.0,1794.0,1363.55,14250900,1321450.0,19.8
+INFY,"Infosys Ltd.","Information Technology",1864.5,1892.1,1898.0,1852.4,1975.0,1358.35,5920400,774120.0,27.6
+ICICIBANK,"ICICI Bank Ltd.","Banking & Finance",1288.65,1271.4,1296.0,1265.1,1362.35,970.15,11340200,908450.0,18.9
+BHARTIARTL,"Bharti Airtel Ltd.","Telecommunications",1642.3,1618.9,1655.0,1612.0,1779.0,960.25,4891200,935800.0,54.3
+SBIN,"State Bank of India","Banking & Finance",838.45,846.8,851.9,832.1,912.0,555.15,16480300,748290.0,11.4
+LT,"Larsen & Toubro Ltd.","Infrastructure",3628.9,3574.6,3648.0,3562.0,3919.9,2965.0,1894500,498910.0,36.1
+ITC,"ITC Ltd.","FMCG",486.25,482.1,489.8,480.5,528.5,399.35,12750800,608120.0,29.4
+TATAMOTORS,"Tata Motors Ltd.","Automobile",918.6,942.3,946.0,912.4,1179.0,696.2,13520400,338140.0,10.8

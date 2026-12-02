@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy-white">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuantCrest | Stock Market Portfolio Simulator</title>
+    <meta name="description" content="Enterprise Stock Market Portfolio Simulator with Virtual Money Trading, Portfolio Analytics, Scenario Comparison, CSV Management, and AI Financial Learning Assistant." />
+    <!-- Google Fonts: Inter & JetBrains Mono for tabular financial precision -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Chart.js Browser Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="App.toggleMobileSidebar(false)"></div>
+
+        <!-- ==================== DARK NAVY ENTERPRISE SIDEBAR ==================== -->
+        <aside id="appSidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">QUANTCREST</span>
+                    <span class="brand-subtitle">Portfolio Simulator</span>
+                </div>
+                <button class="mobile-close-btn" onclick="App.toggleMobileSidebar(false)" aria-label="Close navigation">✕</button>
+            </div>
+
+            <div class="simulation-mode-pill">
+                <span class="pulse-dot"></span>
+                <span>VIRTUAL SIMULATION • INR (₹)</span>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Primary Navigation">
+                <div class="nav-group-label">CORE WORKSPACE</div>
+                <button class="nav-item active" data-view="dashboard" onclick="App.navigate('dashboard')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                        <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                        <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                    </svg>
+                    <span>Main Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-view="portfolio" onclick="App.navigate('portfolio')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    <span>Virtual Portfolio</span>
+                    <span id="navHoldingsCount" class="nav-badge">0</span>
+                </button>
+
+                <button class="nav-item" data-view="stocks" onclick="App.navigate('stocks')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                    </svg>
+                    <span>Stock Explorer</span>
+                    <span id="navStocksCount" class="nav-badge">20</span>
+                </button>
+
+                <div class="nav-group-label">INTELLIGENCE &amp; TOOLS</div>
+                <button class="nav-item" data-view="analytics" onclick="App.navigate('analytics')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    <span>Portfolio Analytics</span>
+                </button>
+
+                <button class="nav-item" data-view="scenarios" onclick="App.navigate('scenarios')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                    <span>Scenario Comparison</span>
+                </button>
+
+                <button class="nav-item" data-view="csv" onclick="App.navigate('csv')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    <span>CSV Data &amp; Reports</span>
+                </button>
+
+                <button class="nav-item" data-view="ai" onclick="App.navigate('ai')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+                        <path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"></path>
+                    </svg>
+                    <span>AI Financial Assistant</span>
+                    <span class="nav-badge nav-badge-accent">AI</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Quick Account Wallet -->
+            <div class="sidebar-wallet">
+                <div class="wallet-header">
+                    <span class="wallet-label">VIRTUAL ACCOUNT</span>
+                    <span id="sidebarReturnBadge" class="badge badge-neutral">0.00%</span>
+                </div>
+                <div class="wallet-metric">
+                    <span class="wallet-sub">Total Portfolio Value</span>
+                    <strong id="sidebarPortfolioValue" class="mono-num">₹100,000.00</strong>
+                </div>
+                <div class="wallet-metric">
+                    <span class="wallet-sub">Available Virtual Cash</span>
+                    <strong id="sidebarAvailableCash" class="mono-num text-emerald">₹100,000.00</strong>
+                </div>
+                <div class="wallet-actions">
+                    <button class="btn btn-primary btn-sm btn-block" onclick="PortfolioView.openOrderModal('BUY')">
+                        + Buy / Sell Stock
+                    </button>
+                    <button class="btn btn-outline-light btn-sm btn-block" onclick="PortfolioView.openResetModal()">
+                        Reset Portfolio
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            <!-- Top Simulated Market Ticker Tape -->
+            <div class="ticker-bar" aria-label="Simulated Market Price Ticker">
+                <div class="ticker-badge">
+                    <span class="ticker-tag">SIMULATED BENCHMARK</span>
+                </div>
+                <div id="marketTickerTrack" class="ticker-track">
+                    <!-- Populated dynamically from /api/stocks -->
+                </div>
+            </div>
+
+            <!-- Top Application Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="App.toggleMobileSidebar(true)" aria-label="Open navigation">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 id="pageHeaderTitle" class="page-title">Executive Portfolio Dashboard</h1>
+                        <p id="pageHeaderSubtitle" class="page-subtitle">
+                            Real-time SQLite portfolio valuation • Simulated Market Dataset (Non-Live Prices)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-search-box">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input
+                            type="text"
+                            id="globalStockSearch"
+                            placeholder="Search stock symbol or company (e.g. TCS, RELIANCE)..."
+                            autocomplete="off"
+                            onkeydown="App.handleGlobalSearchKey(event)"
+                        />
+                    </div>
+
+                    <button
+                        id="btnSimulateTick"
+                        class="btn btn-secondary btn-sm"
+                         onclick="StocksView.triggerMarketStep()"
+                        title="Simulate a market price fluctuation across all stocks"
+                    >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        <span>Simulate Market Step</span>
+                    </button>
+
+                    <button class="btn btn-primary btn-sm" onclick="PortfolioView.openOrderModal('BUY')">
+                        <span>Trade Stocks</span>
+                    </button>
+
+                    <button
+                        id="themeToggleBtn"
+                        class="btn btn-icon"
+                        onclick="App.toggleTheme()"
+                        title="Toggle Dark Navy / Crisp White Theme"
+                        aria-label="Toggle Theme"
+                    >
+                        🌓
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==================== VIEW 1: MAIN DASHBOARD ==================== -->
+            <main id="view-dashboard" class="view-section active">
+                <!-- Primary KPI Grid (6 Calculated Database Metrics) -->
+                <section class="kpi-grid" aria-label="Portfolio Key Performance Indicators">
+                    <article class="kpi-card kpi-card-featured">
+                        <div class="kpi-top">
+                            <span class="kpi-label">TOTAL PORTFOLIO VALUE</span>
+                            <span class="kpi-formula-tag" title="Available Cash + Total Holding Value">Cash + Holdings</span>
+                        </div>
+                        <div id="dashTotalPortfolioValue" class="kpi-value mono-num">₹0.00</div>
+                        <div class="kpi-footer">
+                            <span id="dashAccountGainBadge" class="badge badge-neutral">₹0.00 (0.00%)</span>
+                            <span id="dashInitialCashLabel" class="kpi-meta">Initial: ₹100,000.00</span>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">TOTAL INVESTED AMOUNT</span>
+                            <span class="kpi-formula-tag" title="Sum(Quantity × Average Purchase Price)">Cost Basis</span>
+                        </div>
+                        <div id="dashTotalInvested" class="kpi-value mono-num">₹0.00</div>
+                        <div class="kpi-footer">
+                            <span id="dashHoldingValueSub" class="kpi-meta">Current Equity Value: ₹0.00</span>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">AVAILABLE VIRTUAL CASH</span>
+                            <span class="kpi-formula-tag">Buying Power</span>
+                        </div>
+                        <div id="dashAvailableCash" class="kpi-value mono-num">₹0.00</div>
+                        <div class="kpi-footer">
+                            <span id="dashCashWeightSub" class="kpi-meta">100.0% of portfolio</span>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">TOTAL PROFIT &amp; LOSS</span>
+                            <span class="kpi-formula-tag" title="Current Value - Invested Value">Unrealized P&amp;L</span>
+                        </div>
+                        <div id="dashTotalPnL" class="kpi-value mono-num">₹0.00</div>
+                        <div class="kpi-footer">
+                            <span id="dashOverallReturnBadge" class="badge badge-neutral">0.00% Return</span>
+                            <span id="dashRealizedPnLSub" class="kpi-meta">Realized: ₹0.00</span>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">DAILY PERFORMANCE</span>
+                            <span class="kpi-formula-tag">Intraday Change</span>
+                        </div>
+                        <div id="dashDailyPnL" class="kpi-value mono-num">₹0.00</div>
+                        <div class="kpi-footer">
+                            <span id="dashDailyReturnBadge" class="badge badge-neutral">0.00% Today</span>
+                            <span class="kpi-meta">vs. Previous Close</span>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">ACTIVE STOCKS HELD</span>
+                            <span class="kpi-formula-tag">Positions</span>
+                        </div>
+                        <div id="dashStocksHeldCount" class="kpi-value mono-num">0</div>
+                        <div class="kpi-footer">
+                            <span id="dashTotalSharesSub" class="kpi-meta">0 Total Shares</span>
+                            <span id="dashDiversificationBadge" class="badge badge-neutral">Score: 0/100</span>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Highlight Row: Best Performing Stock, Worst Performing Stock & Quick Trade Desk -->
+                <section class="dashboard-highlights-grid">
+                    <div class="card mover-card mover-best">
+                        <div class="card-header-compact">
+                            <span class="card-eyebrow text-emerald">▲ BEST-PERFORMING HOLDING</span>
+                            <span id="dashBestReturnBadge" class="badge badge-positive">+0.00%</span>
+                        </div>
+                        <div id="dashBestStockContent" class="mover-body">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="card mover-card mover-worst">
+                        <div class="card-header-compact">
+                            <span class="card-eyebrow text-crimson">▼ LAGGING / WORST HOLDING</span>
+                            <span id="dashWorstReturnBadge" class="badge badge-negative">0.00%</span>
+                        </div>
+                        <div id="dashWorstStockContent" class="mover-body">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="card quick-actions-card">
+                        <div class="card-header-compact">
+                            <span class="card-eyebrow">INSTANT VIRTUAL EXECUTION DESK</span>
+                            <span class="badge badge-neutral">0% Brokerage</span>
+                        </div>
+                        <div class="quick-trade-form">
+                            <div class="form-row-inline">
+                                <select id="quickTradeSymbol" class="form-control" aria-label="Select Stock Symbol">
+                                    <!-- Populated from /api/stocks -->
+                                </select>
+                                <input
+                                    type="number"
+                                    id="quickTradeQty"
+                                    class="form-control mono-num"
+                                    min="1"
+                                    step="1"
+                                    value="5"
+                                    placeholder="Qty"
+                                    aria-label="Quantity"
+                                />
+                            </div>
+                            <div class="quick-trade-buttons">
+                                <button class="btn btn-emerald btn-sm" onclick="DashboardView.submitQuickTrade('BUY')">
+                                    BUY SHARES
+                                </button>
+                                <button class="btn btn-crimson btn-sm" onclick="DashboardView.submitQuickTrade('SELL')">
+                                    SELL SHARES
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Row: Daily Portfolio Performance & Asset Allocation -->
+                <section class="dashboard-charts-grid">
+                    <div class="card chart-card-wide">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Portfolio Performance Trajectory</h2>
+                                <p class="card-subtitle">Historical Portfolio Valuation vs. Total Invested Cost Baseline</p>
+                            </div>
+                            <div class="segmented-control" role="tablist">
+                                <button class="seg-btn active" data-period="daily" onclick="DashboardView.switchPerformancePeriod('daily', this)">Daily (30D)</button>
+                                <button class="seg-btn" data-period="weekly" onclick="DashboardView.switchPerformancePeriod('weekly', this)">Weekly</button>
+                                <button class="seg-btn" data-period="monthly" onclick="DashboardView.switchPerformancePeriod('monthly', this)">Monthly</button>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-lg">
+                            <canvas id="dashPerformanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Portfolio Allocation</h2>
+                                <p class="card-subtitle">Holdings &amp; Available Virtual Cash Weight</p>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-md">
+                            <canvas id="dashAllocationChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom Row: Active Holdings Snapshot & Recent Transactions -->
+                <section class="dashboard-tables-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Current Portfolio Holdings</h2>
+                                <p class="card-subtitle">Live P&amp;L calculated from SQLite holdings &amp; stock prices</p>
+                            </div>
+                            <button class="btn btn-secondary btn-xs" onclick="App.navigate('portfolio')">
+                                Manage All →
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Stock</th>
+                                        <th class="text-right">Qty</th>
+                                        <th class="text-right">Avg Price</th>
+                                        <th class="text-right">Curr Price</th>
+                                        <th class="text-right">Holding Value</th>
+                                        <th class="text-right">Profit / Loss</th>
+                                        <th class="text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashHoldingsTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Recent Transactions</h2>
+                                <p class="card-subtitle">Latest virtual BUY / SELL executions</p>
+                            </div>
+                            <button class="btn btn-secondary btn-xs" onclick="App.navigate('portfolio')">
+                                Full Ledger →
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Type</th>
+                                        <th>Stock</th>
+                                        <th class="text-right">Qty</th>
+                                        <th class="text-right">Price</th>
+                                        <th class="text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashTransactionsTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- ==================== VIEW 2: VIRTUAL PORTFOLIO ==================== -->
+            <main id="view-portfolio" class="view-section">
+                <div class="section-toolbar">
+                    <div class="toolbar-metrics">
+                        <div class="mini-stat">
+                            <span>Portfolio Value</span>
+                            <strong id="portValStat" class="mono-num">₹0.00</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Invested Capital</span>
+                            <strong id="portInvStat" class="mono-num">₹0.00</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Available Cash</span>
+                            <strong id="portCashStat" class="mono-num text-emerald">₹0.00</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Unrealized P&amp;L</span>
+                            <strong id="portPnlStat" class="mono-num">₹0.00</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Realized P&amp;L</span>
+                            <strong id="portRealizedStat" class="mono-num">₹0.00</strong>
+                        </div>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button class="btn btn-emerald btn-sm" onclick="PortfolioView.openOrderModal('BUY')">
+                            + Buy Stock
+                        </button>
+                        <button class="btn btn-crimson btn-sm" onclick="PortfolioView.openOrderModal('SELL')">
+                            − Sell Stock
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="PortfolioView.openManualHoldingModal()">
+                            Add / Edit Holding
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm" onclick="PortfolioView.openResetModal()">
+                            Reset Portfolio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Holdings Table Card -->
+                <div class="card mb-24">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Active Equity Holdings</h2>
+                            <p class="card-subtitle">
+                                Formula: Holding Value = Qty × Current Price | Invested = Qty × Avg Price | P&amp;L = Current − Invested
+                            </p>
+                        </div>
+                        <div class="header-actions-inline">
+                            <button type="button" class="btn btn-secondary btn-xs" onclick="App.downloadCsvExport('holdings')">
+                                ⬇ Export Holdings CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Symbol &amp; Company</th>
+                                    <th>Sector</th>
+                                    <th class="text-right">Quantity</th>
+                                    <th class="text-right">Avg Buy Price</th>
+                                    <th class="text-right">Current Price</th>
+                                    <th class="text-right">Invested Value</th>
+                                    <th class="text-right">Holding Value</th>
+                                    <th class="text-right">Profit / Loss</th>
+                                    <th class="text-right">Return %</th>
+                                    <th class="text-right">Weight</th>
+                                    <th class="text-right">Manage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolioHoldingsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Transaction History Ledger Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Complete Transaction Ledger</h2>
+                            <p class="card-subtitle">Persistent SQLite audit trail of all virtual trades and adjustments</p>
+                        </div>
+                        <div class="filter-bar-inline">
+                            <input
+                                type="text"
+                                id="txFilterSymbol"
+                                class="form-control form-control-sm"
+                                placeholder="Filter Symbol..."
+                                oninput="PortfolioView.filterTransactions()"
+                            />
+                            <select id="txFilterType" class="form-control form-control-sm" onchange="PortfolioView.filterTransactions()">
+                                <option value="ALL">All Types</option>
+                                <option value="BUY">BUY</option>
+                                <option value="SELL">SELL</option>
+                                <option value="ADD">ADD</option>
+                                <option value="UPDATE">UPDATE</option>
+                                <option value="REMOVE">REMOVE</option>
+                            </select>
+                            <button type="button" class="btn btn-secondary btn-xs" onclick="App.downloadCsvExport('transactions')">
+                                ⬇ Export Ledger CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Type</th>
+                                    <th>Symbol</th>
+                                    <th>Company</th>
+                                    <th class="text-right">Quantity</th>
+                                    <th class="text-right">Exec Price</th>
+                                    <th class="text-right">Total Amount</th>
+                                    <th class="text-right">Realized P&amp;L</th>
+                                    <th class="text-right">Cash After</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolioTransactionsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== VIEW 3: STOCK EXPLORER ==================== -->
+            <main id="view-stocks" class="view-section">
+                <div class="data-source-banner">
+                    <div>
+                        <strong>📊 Market Data Source Disclosure:</strong>
+                        <span id="stocksDataSourceLabel">
+                            NSE India Historical Reference &amp; Educational Simulation Dataset (Non-Live Market Prices)
+                        </span>
+                    </div>
+                    <div class="banner-actions">
+                        <button class="btn btn-secondary btn-xs" onclick="StocksView.triggerMarketStep()">
+                            ⚡ Simulate Market Tick
+                        </button>
+                        <button class="btn btn-secondary btn-xs" onclick="StocksView.resetBenchmarkPrices()">
+                            ↺ Restore Baseline Prices
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Controls -->
+                <div class="card filter-card mb-24">
+                    <div class="stock-filters-grid">
+                        <div class="filter-group">
+                            <label for="stockExplorerSearch">Search Symbol / Company</label>
+                            <input
+                                type="text"
+                                id="stockExplorerSearch"
+                                class="form-control"
+                                placeholder="Search e.g. RELIANCE, TCS, HDFC, Auto..."
+                                oninput="StocksView.applyFilters()"
+                            />
+                        </div>
+                        <div class="filter-group">
+                            <label for="stockSectorFilter">Market Sector</label>
+                            <select id="stockSectorFilter" class="form-control" onchange="StocksView.applyFilters()">
+                                <option value="ALL">All Market Sectors</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="stockSortBy">Sort By</label>
+                            <select id="stockSortBy" class="form-control" onchange="StocksView.applyFilters()">
+                                <option value="symbol">Symbol (A-Z)</option>
+                                <option value="percentage_change">Percentage Change (%)</option>
+                                <option value="current_price">Current Price (₹)</option>
+                                <option value="market_cap_cr">Market Cap (Cr)</option>
+                                <option value="pe_ratio">P/E Ratio</option>
+                                <option value="volume">Trading Volume</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="stockSortDir">Order</label>
+                            <select id="stockSortDir" class="form-control" onchange="StocksView.applyFilters()">
+                                <option value="asc">Ascending</option>
+                                <option value="desc">Descending</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Breadth Summary Strip -->
+                <div id="marketBreadthStrip" class="breadth-strip mb-24">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Stocks Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Simulated Market Stock Explorer</h2>
+                            <p class="card-subtitle">Click any stock to view interactive 180-day historical price charts &amp; fundamentals</p>
+                        </div>
+                        <span id="stocksResultCount" class="badge badge-neutral">20 Stocks</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Company Name</th>
+                                    <th>Market Sector</th>
+                                    <th class="text-right">Current Price</th>
+                                    <th class="text-right">Previous Price</th>
+                                    <th class="text-right">Price Change</th>
+                                    <th class="text-right">% Change</th>
+                                    <th class="text-right">52W Range</th>
+                                    <th class="text-right">P/E</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stocksExplorerTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== VIEW 4: PORTFOLIO ANALYTICS ==================== -->
+            <main id="view-analytics" class="view-section">
+                <!-- Mathematical Formulas Reference Strip -->
+                <div class="formulas-banner mb-24">
+                    <div class="formula-pill">
+                        <span class="formula-name">Holding Value</span>
+                        <code>Quantity × Current Price</code>
+                    </div>
+                    <div class="formula-pill">
+                        <span class="formula-name">Invested Value</span>
+                        <code>Quantity × Avg Purchase Price</code>
+                    </div>
+                    <div class="formula-pill">
+                        <span class="formula-name">Profit / Loss</span>
+                        <code>Current Value − Invested Value</code>
+                    </div>
+                    <div class="formula-pill">
+                        <span class="formula-name">Return %</span>
+                        <code>(Profit/Loss ÷ Invested Value) × 100</code>
+                    </div>
+                    <div class="formula-pill">
+                        <span class="formula-name">Portfolio Value</span>
+                        <code>Available Cash + Total Holding Value</code>
+                    </div>
+                </div>
+
+                <!-- Row 1: Historical Performance (Daily/Weekly/Monthly) & Sector Diversification -->
+                <div class="dashboard-charts-grid mb-24">
+                    <div class="card chart-card-wide">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Historical Portfolio Performance Curve</h2>
+                                <p class="card-subtitle">Multi-horizon valuation across Daily, Weekly, and Monthly intervals</p>
+                            </div>
+                            <div class="segmented-control">
+                                <button class="seg-btn active" onclick="AnalyticsView.switchPerfView('daily', this)">Daily</button>
+                                <button class="seg-btn" onclick="AnalyticsView.switchPerfView('weekly', this)">Weekly</button>
+                                <button class="seg-btn" onclick="AnalyticsView.switchPerfView('monthly', this)">Monthly</button>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-lg">
+                            <canvas id="analyticsHistoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Sector Allocation &amp; Score</h2>
+                                <p id="analyticsDiversificationSub" class="card-subtitle">Exposure by Industry Sector</p>
+                            </div>
+                            <span id="analyticsDivScoreBadge" class="badge badge-positive">0/100</span>
+                        </div>
+                        <div class="chart-container chart-md">
+                            <canvas id="analyticsSectorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Stock-wise Profit/Loss & Investment Distribution -->
+                <div class="analytics-two-col mb-24">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Stock-Wise Profit &amp; Loss (₹)</h2>
+                                <p class="card-subtitle">Green for positive returns • Red for negative returns</p>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-md">
+                            <canvas id="analyticsStockPnlChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Investment Distribution</h2>
+                                <p class="card-subtitle">Invested Capital vs. Current Market Value per Stock</p>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-md">
+                            <canvas id="analyticsDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Stock-wise P&L Table & Transaction Analysis -->
+                <div class="dashboard-tables-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Stock-Wise Valuation &amp; Return Matrix</h2>
+                                <p class="card-subtitle">Detailed mathematical breakdown per holding</p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Stock</th>
+                                        <th>Sector</th>
+                                        <th class="text-right">Invested</th>
+                                        <th class="text-right">Current Value</th>
+                                        <th class="text-right">Profit / Loss</th>
+                                        <th class="text-right">Return %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsPnlTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Transaction Volume Analysis</h2>
+                                <p class="card-subtitle">Breakdown by order type, capital turnover &amp; realized P&amp;L</p>
+                            </div>
+                        </div>
+                        <div id="analyticsTransactionBreakdown" class="tx-analysis-box">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== VIEW 5: INVESTMENT SCENARIO COMPARISON ==================== -->
+            <main id="view-scenarios" class="view-section">
+                <div class="disclaimer-banner mb-24">
+                    <strong>⚠️ Hypothetical Scenario &amp; Historical Backtest Notice:</strong>
+                    <span>
+                        All scenario comparisons evaluate how specified capital allocations would have performed over the
+                        selected historical sample window. Projections and hypothetical outcomes are for educational
+                        comparison only and never promise future market returns.
+                    </span>
+                </div>
+
+                <div class="scenario-layout-grid">
+                    <!-- Left: Scenario Builder Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Scenario Builder</h2>
+                                <p class="card-subtitle">Configure hypothetical investments or load quick templates</p>
+                            </div>
+                        </div>
+
+                        <div class="scenario-presets mb-16">
+                            <span class="preset-label">Quick Presets:</span>
+                            <button class="btn btn-secondary btn-xs" onclick="AnalyticsView.loadScenarioPreset('ab_custom')">
+                                ₹10k TCS vs ₹20k HDFCBANK
+                            </button>
+                            <button class="btn btn-secondary btn-xs" onclick="AnalyticsView.loadScenarioPreset('equal_basket')">
+                                Equal Split (4 Blue-Chips)
+                            </button>
+                            <button class="btn btn-secondary btn-xs" onclick="AnalyticsView.loadScenarioPreset('pct_allocation')">
+                                Custom % Weights (50/30/20)
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scenarioNameInput">Scenario Title</label>
+                            <input
+                                type="text"
+                                id="scenarioNameInput"
+                                class="form-control"
+                                value="Invest ₹10,000 in TCS vs ₹20,000 in HDFCBANK"
+                            />
+                        </div>
+
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="scenarioModeSelect">Comparison Mode</label>
+                                <select id="scenarioModeSelect" class="form-control" onchange="AnalyticsView.onScenarioModeChange()">
+                                    <option value="custom_amounts">Custom ₹ Amount per Stock</option>
+                                    <option value="equal_split">Equal Investment Across Stocks</option>
+                                    <option value="percentage_weights">Custom Allocation Percentages (%)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scenarioHorizonSelect">Historical Lookback Window</label>
+                                <select id="scenarioHorizonSelect" class="form-control">
+                                    <option value="30">30 Trading Days</option>
+                                    <option value="60">60 Trading Days</option>
+                                    <option value="90" selected>90 Trading Days</option>
+                                    <option value="180">180 Trading Days (6M)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="scenarioTotalBudgetGroup" class="form-group" style="display: none;">
+                            <label for="scenarioTotalBudget">Total Hypothetical Capital (₹)</label>
+                            <input
+                                type="number"
+                                id="scenarioTotalBudget"
+                                class="form-control mono-num"
+                                value="60000"
+                                min="1000"
+                                step="1000"
+                            />
+                        </div>
+
+                        <div class="scenario-legs-header">
+                            <span>Stock Allocations</span>
+                            <button class="btn btn-secondary btn-xs" onclick="AnalyticsView.addScenarioLegRow()">
+                                + Add Stock Leg
+                            </button>
+                        </div>
+
+                        <div id="scenarioLegsContainer" class="scenario-legs-list">
+                            <!-- Leg rows inserted dynamically -->
+                        </div>
+
+                        <div class="scenario-submit-bar">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="scenarioSaveCheckbox" checked />
+                                <span>Save scenario to database</span>
+                            </label>
+                            <button class="btn btn-primary" onclick="AnalyticsView.runScenarioComparison()">
+                                Run Scenario Comparison
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Scenario Results & Charts -->
+                    <div class="scenario-results-column">
+                        <!-- Summary KPI Strip for Scenario -->
+                        <div class="scenario-kpi-strip mb-24">
+                            <div class="mini-kpi-box">
+                                <span>Initial Investment</span>
+                                <strong id="scenResInitial" class="mono-num">₹0.00</strong>
+                            </div>
+                            <div class="mini-kpi-box">
+                                <span>Hypothetical Final Value</span>
+                                <strong id="scenResFinal" class="mono-num">₹0.00</strong>
+                            </div>
+                            <div class="mini-kpi-box">
+                                <span>Hypothetical Profit / Loss</span>
+                                <strong id="scenResPnl" class="mono-num">₹0.00</strong>
+                            </div>
+                            <div class="mini-kpi-box">
+                                <span>Scenario Return %</span>
+                                <strong id="scenResReturn" class="mono-num">0.00%</strong>
+                            </div>
+                        </div>
+
+                        <!-- Scenario Growth Comparison Chart -->
+                        <div class="card mb-24">
+                            <div class="card-header">
+                                <div>
+                                    <h2 class="card-title">Hypothetical Growth Trajectory Comparison</h2>
+                                    <p class="card-subtitle">Historical backtest value curve for each stock leg &amp; combined basket</p>
+                                </div>
+                            </div>
+                            <div class="chart-container chart-md">
+                                <canvas id="scenarioComparisonChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Stock Leg Comparison & Risk Assessment Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2 class="card-title">Scenario Breakdown &amp; Risk Analysis</h2>
+                                    <p id="scenarioOverallRiskText" class="card-subtitle">
+                                        Volatility, maximum drawdown, and return comparison per allocation
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Stock</th>
+                                            <th class="text-right">Weight</th>
+                                            <th class="text-right">Initial Investment</th>
+                                            <th class="text-right">Final Value</th>
+                                            <th class="text-right">Profit / Loss</th>
+                                            <th class="text-right">Return %</th>
+                                            <th class="text-right">Volatility (Ann.)</th>
+                                            <th class="text-right">Max Drawdown</th>
+                                            <th>Risk Tier</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="scenarioResultsTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div id="scenarioRiskExplanationsList" class="risk-explanations-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== VIEW 6: CSV DATA & REPORTS ==================== -->
+            <main id="view-csv" class="view-section">
+                <div class="csv-grid">
+                    <!-- Export & Download Center -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Export Portfolio Data &amp; Reports</h2>
+                                <p class="card-subtitle">Download real-time SQLite data in standard CSV format</p>
+                            </div>
+                        </div>
+                        <div class="export-cards-stack">
+                            <div class="export-item">
+                                <div>
+                                    <h3>1. Portfolio Holdings CSV</h3>
+                                    <p>Exports active stock symbols, quantities, average buy prices, current prices, P&amp;L, and return percentages.</p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="App.downloadCsvExport('holdings')">
+                                    ⬇ Export Holdings
+                                </button>
+                            </div>
+
+                            <div class="export-item">
+                                <div>
+                                    <h3>2. Complete Transaction History CSV</h3>
+                                    <p>Exports chronological ledger of all BUY, SELL, ADD, UPDATE, and REMOVE transactions with realized P&amp;L.</p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="App.downloadCsvExport('transactions')">
+                                    ⬇ Export Transactions
+                                </button>
+                            </div>
+
+                            <div class="export-item">
+                                <div>
+                                    <h3>3. Executive Portfolio Valuation Report</h3>
+                                    <p>Downloads a multi-section valuation report (Summary KPIs, Holdings, Sector Weights, Recent Trades) and saves a copy in <code>/reports</code>.</p>
+                                </div>
+                                <button type="button" class="btn btn-emerald btn-sm" onclick="App.downloadCsvExport('report')">
+                                    ⬇ Download Full Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CSV Import Center -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Import &amp; Validate CSV Data</h2>
+                                <p class="card-subtitle">Upload CSV files or paste CSV text with strict schema &amp; numeric validation</p>
+                            </div>
+                        </div>
+
+                        <div class="import-section mb-24">
+                            <h3>A. Import Stock Market Dataset (.csv)</h3>
+                            <p class="text-muted small-text">
+                                Required columns: <code>symbol, company_name, sector, current_price</code> (optional: <code>previous_price, pe_ratio</code>)
+                            </p>
+                            <div class="file-upload-row">
+                                <input type="file" id="csvStockFileInput" accept=".csv" class="form-control" />
+                                <button class="btn btn-primary btn-sm" onclick="App.uploadStocksCsvFile()">
+                                    Upload Stocks CSV
+                                </button>
+                            </div>
+                            <details class="sample-csv-details">
+                                <summary>Or paste / test sample Stock CSV data directly</summary>
+                                <textarea id="csvStockTextInput" class="form-control mono-num mt-8" rows="4">symbol,company_name,sector,current_price,previous_price,pe_ratio
+ZOMATO,Zomato Ltd.,Consumer Tech,268.40,261.10,112.5
+HAL,Hindustan Aeronautics Ltd.,Aerospace & Defence,4485.00,4410.00,38.2</textarea>
+                                <button class="btn btn-secondary btn-xs mt-8" onclick="App.importStocksCsvText()">
+                                    Validate &amp; Import Pasted Stock CSV
+                                </button>
+                            </details>
+                        </div>
+
+                        <div class="import-section">
+                            <h3>B. Import Portfolio Holdings (.csv)</h3>
+                            <p class="text-muted small-text">
+                                Required columns: <code>symbol, quantity, average_price</code> (Reconciles against available virtual cash)
+                            </p>
+                            <div class="file-upload-row">
+                                <input type="file" id="csvHoldingsFileInput" accept=".csv" class="form-control" />
+                                <button class="btn btn-primary btn-sm" onclick="App.uploadHoldingsCsvFile()">
+                                    Upload Holdings CSV
+                                </button>
+                            </div>
+                            <details class="sample-csv-details">
+                                <summary>Or paste / test sample Holdings CSV data directly</summary>
+                                <textarea id="csvHoldingsTextInput" class="form-control mono-num mt-8" rows="4">symbol,quantity,average_price
+ITC,10,475.00
+WIPRO,8,548.00</textarea>
+                                <button class="btn btn-secondary btn-xs mt-8" onclick="App.importHoldingsCsvText()">
+                                    Validate &amp; Import Pasted Holdings CSV
+                                </button>
+                            </details>
+                        </div>
+
+                        <div id="csvImportStatusBox" class="import-status-box" style="display: none;"></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== VIEW 7: AI FINANCIAL LEARNING ASSISTANT ==================== -->
+            <main id="view-ai" class="view-section">
+                <div class="ai-layout-grid">
+                    <div class="card ai-chat-card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">AI Financial Learning Assistant</h2>
+                                <p id="aiStatusSubtitle" class="card-subtitle">
+                                    Educational tutor for portfolio math, P&amp;L analysis, diversification &amp; market concepts
+                                </p>
+                            </div>
+                            <span id="aiProviderBadge" class="badge badge-neutral">Checking...</span>
+                        </div>
+
+                        <div id="aiConfigNoticeBanner" class="ai-config-banner">
+                            <!-- Populated from /api/ai/status -->
+                        </div>
+
+                        <!-- Quick Topic Prompts -->
+                        <div class="ai-prompt-chips">
+                            <button class="chip-btn" onclick="App.askAiPreset('Summarize my current portfolio performance and P&L.')">
+                                📊 Summarize My Portfolio
+                            </button>
+                            <button class="chip-btn" onclick="App.askAiPreset('Explain all portfolio valuation and average cost calculations with an example from my holdings.')">
+                                🧮 Explain Portfolio Calculations
+                            </button>
+                            <button class="chip-btn" onclick="App.askAiPreset('Explain my unrealized vs realized profit and loss and identify my best and worst stocks.')">
+                                💹 Explain Profit &amp; Loss
+                            </button>
+                            <button class="chip-btn" onclick="App.askAiPreset('Analyze my portfolio diversification score and sector allocation risk.')">
+                                🛡️ Analyze Diversification
+                            </button>
+                            <button class="chip-btn" onclick="App.askAiPreset('Explain P/E ratio, Beta, Annualized Volatility, and Maximum Drawdown.')">
+                                🎓 Explain Financial Concepts
+                            </button>
+                        </div>
+
+                        <!-- Chat Messages History -->
+                        <div id="aiChatMessages" class="ai-chat-messages">
+                            <!-- Initial greeting populated on load -->
+                        </div>
+
+                        <!-- Chat Input Bar -->
+                        <div class="ai-chat-input-area">
+                            <div class="ai-context-toggle">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="aiIncludePortfolioContext" checked />
+                                    <span>Authorize assistant to read my live SQLite portfolio figures</span>
+                                </label>
+                            </div>
+                            <div class="ai-input-row">
+                                <input
+                                    type="text"
+                                    id="aiQuestionInput"
+                                    class="form-control"
+                                    placeholder="Ask about your portfolio P&L, formulas, diversification, or financial concepts..."
+                                    onkeydown="if(event.key==='Enter') App.sendAiQuestion()"
+                                />
+                                <button id="aiSendBtn" class="btn btn-primary" onclick="App.sendAiQuestion()">
+                                    Ask Assistant
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card ai-info-card">
+                        <h3 class="card-title mb-12">Configuration &amp; Safety</h3>
+                        <p class="small-text text-muted mb-16">
+                            The AI Financial Learning Assistant reads API keys strictly from backend environment variables
+                            (<code>.env</code>) and never exposes keys in frontend JavaScript.
+                        </p>
+                        <div class="code-block-mini mb-16">
+                            <div># .env configuration (Optional)</div>
+                            <div>GEMINI_API_KEY=your_key_here</div>
+                            <div>OPENAI_API_KEY=your_key_here</div>
+                        </div>
+                        <h4 class="small-heading">Capabilities</h4>
+                        <ul class="feature-check-list">
+                            <li>Explains Holding Value, Cost Basis &amp; Weighted Average Price formulas</li>
+                            <li>Analyzes Unrealized &amp; Realized Profit/Loss using your live holdings</li>
+                            <li>Evaluates Sector Concentration &amp; Diversification Score (0–100)</li>
+                            <li>Explains Beta, P/E Ratio, Volatility &amp; Drawdown</li>
+                            <li>Strict educational guardrails: never promises returns or gives real-money advice</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 1: BUY / SELL ORDER TICKET ==================== -->
+    <div id="orderModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="orderModalTitle" class="modal-title">Execute Virtual Stock Order</h2>
+                <button class="modal-close" onclick="PortfolioView.closeOrderModal()" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-type-tabs">
+                    <button id="tabOrderBuy" class="order-tab active-buy" onclick="PortfolioView.setOrderType('BUY')">
+                        BUY STOCK
+                    </button>
+                    <button id="tabOrderSell" class="order-tab" onclick="PortfolioView.setOrderType('SELL')">
+                        SELL STOCK
+                    </button>
+                </div>
+
+                <input type="hidden" id="orderModalType" value="BUY" />
+
+                <div class="form-group">
+                    <label for="orderSymbolSelect">Select Stock</label>
+                    <select id="orderSymbolSelect" class="form-control" onchange="PortfolioView.updateOrderPreview()">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="order-stock-quote-strip">
+                    <div>
+                        <span class="quote-label">Current Simulated Price</span>
+                        <strong id="orderQuotePrice" class="mono-num">₹0.00</strong>
+                    </div>
+                    <div>
+                        <span class="quote-label">Currently Owned</span>
+                        <strong id="orderOwnedShares" class="mono-num">0 shares</strong>
+                    </div>
+                    <div>
+                        <span class="quote-label">Available Cash</span>
+                        <strong id="orderAvailableCash" class="mono-num text-emerald">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="orderQuantityInput">Share Quantity (Whole Shares)</label>
+                    <input
+                        type="number"
+                        id="orderQuantityInput"
+                        class="form-control mono-num"
+                        min="1"
+                        step="1"
+                        value="5"
+                        oninput="PortfolioView.updateOrderPreview()"
+                    />
+                    <div class="qty-quick-chips">
+                        <button type="button" class="chip-xs" onclick="PortfolioView.adjustOrderQty(1)">1 sh</button>
+                        <button type="button" class="chip-xs" onclick="PortfolioView.adjustOrderQty(5)">5 sh</button>
+                        <button type="button" class="chip-xs" onclick="PortfolioView.adjustOrderQty(10)">10 sh</button>
+                        <button type="button" class="chip-xs" onclick="PortfolioView.adjustOrderQty(25)">25 sh</button>
+                        <button type="button" class="chip-xs" onclick="PortfolioView.setMaxOrderQty()">Max Allowed</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="orderNotesInput">Order Notes (Optional)</label>
+                    <input
+                        type="text"
+                        id="orderNotesInput"
+                        class="form-control"
+                        placeholder="e.g. Portfolio rebalancing / Sector entry"
+                    />
+                </div>
+
+                <!-- Live Calculated Order Preview Box -->
+                <div class="order-preview-box">
+                    <div class="preview-row">
+                        <span>Estimated Order Amount</span>
+                        <strong id="orderEstimatedTotal" class="mono-num">₹0.00</strong>
+                    </div>
+                    <div class="preview-row">
+                        <span id="orderProjectedCashLabel">Projected Cash After Trade</span>
+                        <strong id="orderProjectedCash" class="mono-num">₹0.00</strong>
+                    </div>
+                    <div id="orderValidationWarning" class="order-validation-alert" style="display: none;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="PortfolioView.closeOrderModal()">Cancel</button>
+                <button id="orderSubmitBtn" class="btn btn-emerald" onclick="PortfolioView.submitOrderModal()">
+                    Confirm BUY Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: STOCK DETAILS & INTERACTIVE CHART ==================== -->
+    <div id="stockDetailModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header">
+                <div>
+                    <div class="stock-modal-title-row">
+                        <h2 id="detailModalSymbol" class="modal-title">RELIANCE</h2>
+                        <span id="detailModalSector" class="badge badge-neutral">Sector</span>
+                    </div>
+                    <p id="detailModalCompany" class="card-subtitle">Company Name</p>
+                </div>
+                <button class="modal-close" onclick="StocksView.closeStockModal()" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="stock-detail-top-bar">
+                    <div class="stock-detail-price-block">
+                        <span id="detailModalPrice" class="detail-big-price mono-num">₹0.00</span>
+                        <span id="detailModalChangeBadge" class="badge badge-positive">+₹0.00 (+0.00%)</span>
+                    </div>
+                    <div class="segmented-control">
+                        <button class="seg-btn" onclick="StocksView.loadStockChartRange(30, this)">30D</button>
+                        <button class="seg-btn active" onclick="StocksView.loadStockChartRange(90, this)">90D</button>
+                        <button class="seg-btn" onclick="StocksView.loadStockChartRange(180, this)">180D</button>
+                    </div>
+                </div>
+
+                <div class="chart-container chart-md mb-16">
+                    <canvas id="stockDetailHistoryChart"></canvas>
+                </div>
+
+                <div id="detailFundamentalsGrid" class="fundamentals-grid mb-16">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div id="detailUserPositionBox" class="user-position-banner">
+                    <!-- Shows user's current holding in this stock if any -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="StocksView.closeStockModal()">Close</button>
+                <button id="detailSellBtn" class="btn btn-crimson" onclick="StocksView.tradeFromDetail('SELL')">
+                    Sell Stock
+                </button>
+                <button id="detailBuyBtn" class="btn btn-emerald" onclick="StocksView.tradeFromDetail('BUY')">
+                    Buy Stock
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: ADD / UPDATE HOLDING DIRECTLY ==================== -->
+    <div id="manualHoldingModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">Add or Update Portfolio Holding</h2>
+                <button class="modal-close" onclick="PortfolioView.closeManualHoldingModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="manualHoldingSymbol">Stock Symbol</label>
+                    <select id="manualHoldingSymbol" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="manualHoldingQty">Total Share Quantity</label>
+                    <input type="number" id="manualHoldingQty" class="form-control mono-num" min="1" step="1" value="10" />
+                </div>
+                <div class="form-group">
+                    <label for="manualHoldingAvgPrice">Average Purchase Price (₹)</label>
+                    <input type="number" id="manualHoldingAvgPrice" class="form-control mono-num" min="1" step="0.05" value="1500.00" />
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="manualHoldingReconcile" checked />
+                    <span>Reconcile cost difference with Available Virtual Cash</span>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="PortfolioView.closeManualHoldingModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="PortfolioView.submitManualHolding()">Save Holding</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: RESET VIRTUAL PORTFOLIO ==================== -->
+    <div id="resetPortfolioModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">Reset Virtual Money Portfolio</h2>
+                <button class="modal-close" onclick="PortfolioView.closeResetModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small-text mb-16">
+                    Configure your starting virtual cash (defaulting to <strong>₹100,000.00</strong>) and choose whether
+                    to start with a 100% cash portfolio or pre-seeded sample blue-chip holdings.
+                </p>
+                <div class="form-group">
+                    <label for="resetInitialCashInput">Configurable Starting Virtual Cash (₹)</label>
+                    <input
+                        type="number"
+                        id="resetInitialCashInput"
+                        class="form-control mono-num"
+                        value="100000"
+                        min="1000"
+                        max="100000000"
+                        step="5000"
+                    />
+                    <div class="qty-quick-chips">
+                        <button type="button" class="chip-xs" onclick="document.getElementById('resetInitialCashInput').value=50000">₹50,000</button>
+                        <button type="button" class="chip-xs" onclick="document.getElementById('resetInitialCashInput').value=100000">₹100,000 (Default)</button>
+                        <button type="button" class="chip-xs" onclick="document.getElementById('resetInitialCashInput').value=250000">₹250,000</button>
+                        <button type="button" class="chip-xs" onclick="document.getElementById('resetInitialCashInput').value=500000">₹500,000</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="resetModeSelect">Portfolio Initialization Mode</label>
+                    <select id="resetModeSelect" class="form-control">
+                        <option value="empty">Fresh Cash Portfolio (100% Virtual Cash, 0 Holdings)</option>
+                        <option value="demo">Demo Seeded Portfolio (Starter Blue-Chip Holdings from Initial Cash)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="PortfolioView.closeResetModal()">Cancel</button>
+                <button class="btn btn-crimson" onclick="PortfolioView.confirmResetPortfolio()">Confirm Portfolio Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Frontend Vanilla JS Modules -->
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/portfolio.js"></script>
+    <script src="js/stocks.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>
